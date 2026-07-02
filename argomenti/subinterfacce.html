@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Subinterfacce VLAN - Cisco Packet Tracer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../assets/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html"><span class="icon-chip m-0 brand-chip"><i class="fa-solid fa-network-wired"></i></span>Ripetizioni Cisco</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Apri menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#comandi">Comandi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+          <li class="nav-item"><a class="nav-link" href="#errori">Errori comuni</a></li>
+          <li class="nav-item"><a class="nav-link" href="#esercizi">Esercizi</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#argomenti">Argomenti</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="badge-pill mb-4"><i class="fa-solid fa-code-branch"></i> Router-on-a-stick</div>
+            <h1>Subinterfacce per VLAN.</h1>
+            <p class="mt-4">
+              Le subinterfacce permettono a un router di fare da gateway per più VLAN usando un solo collegamento fisico trunk verso lo switch.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-main" href="#comandi"><i class="fa-solid fa-terminal me-2"></i>Vai ai comandi</a>
+              <a class="btn btn-soft" href="../index.html"><i class="fa-solid fa-house me-2"></i>Home</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass-card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="code-label"><i class="fa-solid fa-code"></i> Esempio rapido</span>
+                <button class="copy-btn" data-copy="#heroCode"><i class="fa-regular fa-copy me-1"></i>Copia</button>
+              </div>
+              <pre class="mb-0"><code id="heroCode">interface g0/1.100
+ encapsulation dot1Q 100
+ ip address 192.168.0.1 255.255.255.0</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <aside class="floating-toc glass-card">
+              <div class="small-title mb-2">Percorso</div>
+              <a class="toc-link" href="#cosa"><i class="fa-solid fa-circle-info"></i> Cosa serve</a>
+              <a class="toc-link" href="#comandi"><i class="fa-solid fa-terminal"></i> Comandi</a>
+              <a class="toc-link" href="#switch"><i class="fa-solid fa-diagram-project"></i> Switch</a>
+              <a class="toc-link" href="#quiz"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+              <a class="toc-link" href="#errori"><i class="fa-solid fa-triangle-exclamation"></i> Errori comuni</a>
+              <a class="toc-link" href="#esercizi"><i class="fa-solid fa-dumbbell"></i> Esercizi</a>
+            </aside>
+          </div>
+          <div class="col-lg-9">
+            <section id="cosa" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-info"></i> Teoria</div>
+              <h2 class="section-title">Un router, più gateway</h2>
+              <p class="section-subtitle">
+                Se hai VLAN 100 e VLAN 200, ogni VLAN ha bisogno del suo gateway. Sul router crei una subinterfaccia per ogni VLAN: <span class="font-mono">g0/1.100</span> per VLAN 100, <span class="font-mono">g0/1.200</span> per VLAN 200.
+              </p>
+              <div class="note">
+                La porta fisica del router deve essere accesa con <span class="font-mono">no shutdown</span>. Le subinterfacce sono logiche: servono per associare una VLAN a un IP gateway tramite <span class="font-mono">encapsulation dot1Q X</span>.
+              </div>
+            </section>
+
+            <section id="comandi" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-terminal"></i> CLI router</div>
+              <h2 class="section-title">Configurazione router-on-a-stick</h2>
+              <div class="glass-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="code-label"><i class="fa-solid fa-code"></i> Gateway VLAN 100 e 200</span>
+                  <button class="copy-btn" data-copy="#subCode"><i class="fa-regular fa-copy me-1"></i>Copia</button>
+                </div>
+                <pre class="mb-0"><code id="subCode">enable
+configure terminal
+
+interface g0/1
+ no shutdown
+exit
+
+interface g0/1.100
+ encapsulation dot1Q 100
+ ip address 192.168.0.1 255.255.255.0
+exit
+
+interface g0/1.200
+ encapsulation dot1Q 200
+ ip address 172.16.0.1 255.255.0.0
+exit
+
+exit
+write memory</code></pre>
+              </div>
+              <div class="command-list mt-4">
+                <div class="command-item">
+                  <code>interface g0/1</code>
+                  <p>Entra nella porta fisica del router collegata allo switch. Questa porta deve essere accesa con <span class="font-mono">no shutdown</span>.</p>
+                </div>
+                <div class="command-item">
+                  <code>interface g0/1.100</code>
+                  <p>Crea una subinterfaccia logica sulla porta fisica <span class="font-mono">g0/1</span>. Il <span class="font-mono">.100</span> aiuta a ricordare che questa subinterfaccia serve per VLAN 100.</p>
+                </div>
+                <div class="command-item">
+                  <code>encapsulation dot1Q 100</code>
+                  <p>Dice al router che quella subinterfaccia deve leggere i frame taggati VLAN 100.</p>
+                </div>
+                <div class="command-item">
+                  <code>ip address 192.168.0.1 255.255.255.0</code>
+                  <p>Assegna alla subinterfaccia l'IP gateway della VLAN 100. I PC della VLAN 100 useranno questo IP come gateway.</p>
+                </div>
+                <div class="command-item">
+                  <code>write memory</code>
+                  <p>Dopo <span class="font-mono">exit</span>, <span class="font-mono">exit</span>, salva la configurazione.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="switch" class="mb-5">
+              <h2 class="section-title">Ricorda il trunk sullo switch</h2>
+              <p class="section-subtitle">Il router capisce i tag VLAN solo se lo switch manda il collegamento come trunk.</p>
+              <pre><code>interface g0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 100,200</code></pre>
+              <div class="note mt-3">
+                Qui siamo sullo switch: nel tuo laboratorio le porte dello switch erano già accese, quindi non hai usato <span class="font-mono">no shutdown</span>. Lo usi invece sulla porta fisica del router.
+              </div>
+            </section>
+
+            <section id="quiz" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-question"></i> Quiz</div>
+              <h2 class="section-title">Controllo veloce</h2>
+              <div class="mini-card mb-3" data-quiz>
+                <h3>Che cosa indica <span class="font-mono">g0/1.100</span>?</h3>
+                <button class="quiz-option" data-correct="true">Una subinterfaccia logica sulla porta g0/1, usata per la VLAN 100.</button>
+                <button class="quiz-option" data-correct="false">Una porta fisica nuova dello switch.</button>
+                <button class="quiz-option" data-correct="false">Una ACL numero 100.</button>
+              </div>
+              <div class="mini-card" data-quiz>
+                <h3>A cosa serve <span class="font-mono">encapsulation dot1Q 100</span>?</h3>
+                <button class="quiz-option" data-correct="false">Assegna un IP al PC.</button>
+                <button class="quiz-option" data-correct="true">Associa la subinterfaccia ai frame della VLAN 100.</button>
+                <button class="quiz-option" data-correct="false">Attiva RIP.</button>
+              </div>
+            </section>
+
+            <section id="errori" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-triangle-exclamation"></i> Errori comuni</div>
+              <h2 class="section-title">Cose che bloccano il router-on-a-stick</h2>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Dimenticare il trunk sullo switch</h3>
+                    <p>Le subinterfacce leggono i tag VLAN. Se la porta dello switch verso il router non è trunk, il router non riceve correttamente VLAN 100 e VLAN 200.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Dot1Q diverso dal numero VLAN</h3>
+                    <p><span class="font-mono">g0/1.100</span> dovrebbe avere <span class="font-mono">encapsulation dot1Q 100</span>. Se scrivi 200, quella subinterfaccia ascolta la VLAN sbagliata.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Porta fisica del router spenta</h3>
+                    <p>Puoi configurare bene le subinterfacce, ma se <span class="font-mono">g0/1</span> è in shutdown non passa traffico. Sulla porta fisica del router fai <span class="font-mono">no shutdown</span>.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Gateway PC sbagliato</h3>
+                    <p>Il PC nella VLAN 100 deve usare come gateway l'IP della subinterfaccia VLAN 100, non quello della VLAN 200.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="esercizi">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-dumbbell"></i> Esercizi</div>
+              <h2 class="section-title">Esercizietti con soluzione</h2>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Crea il gateway della VLAN 100 con IP 192.168.0.1/24.</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body"><pre><code>interface g0/1
+ no shutdown
+exit
+interface g0/1.100
+ encapsulation dot1Q 100
+ ip address 192.168.0.1 255.255.255.0</code></pre></div>
+              </div>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Perché il PC della VLAN 100 deve avere gateway 192.168.0.1?</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body"><p>Perché quella è la subinterfaccia del router dentro la VLAN 100. Il PC manda al gateway tutto il traffico destinato a reti diverse dalla sua.</p></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container d-flex flex-wrap justify-content-between align-items-center gap-3"><div>Subinterfacce VLAN</div><a href="../index.html#argomenti" class="btn btn-soft"><i class="fa-solid fa-arrow-left me-2"></i>Argomenti</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/lesson.js"></script>
+</body>
+</html>

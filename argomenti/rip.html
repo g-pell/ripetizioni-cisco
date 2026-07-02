@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIP v2 - Cisco Packet Tracer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../assets/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html"><span class="icon-chip m-0 brand-chip"><i class="fa-solid fa-network-wired"></i></span>Ripetizioni Cisco</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Apri menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#comandi">Comandi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+          <li class="nav-item"><a class="nav-link" href="#errori">Errori comuni</a></li>
+          <li class="nav-item"><a class="nav-link" href="#esercizi">Esercizi</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#argomenti">Argomenti</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="badge-pill mb-4"><i class="fa-solid fa-route"></i> Routing dinamico</div>
+            <h1>Router RIP versione 2.</h1>
+            <p class="mt-4">
+              RIP permette ai router di scambiarsi automaticamente le reti che conoscono. Serve quando hai più router e vuoi far comunicare reti diverse senza scrivere tutte le rotte statiche a mano.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-main" href="#comandi"><i class="fa-solid fa-terminal me-2"></i>Vai ai comandi</a>
+              <a class="btn btn-soft" href="../index.html"><i class="fa-solid fa-house me-2"></i>Home</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass-card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="code-label"><i class="fa-solid fa-code"></i> Esempio rapido</span>
+                <button class="copy-btn" data-copy="#heroCode"><i class="fa-regular fa-copy me-1"></i>Copia</button>
+              </div>
+              <pre class="mb-0"><code id="heroCode">router rip
+ version 2
+ network 38.0.0.0
+ network 20.0.0.0</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <aside class="floating-toc glass-card">
+              <div class="small-title mb-2">Percorso</div>
+              <a class="toc-link" href="#cosa"><i class="fa-solid fa-circle-info"></i> Cosa serve</a>
+              <a class="toc-link" href="#comandi"><i class="fa-solid fa-terminal"></i> Comandi</a>
+              <a class="toc-link" href="#verifica"><i class="fa-solid fa-check"></i> Verifica</a>
+              <a class="toc-link" href="#quiz"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+              <a class="toc-link" href="#errori"><i class="fa-solid fa-triangle-exclamation"></i> Errori comuni</a>
+              <a class="toc-link" href="#esercizi"><i class="fa-solid fa-dumbbell"></i> Esercizi</a>
+            </aside>
+          </div>
+          <div class="col-lg-9">
+            <section id="cosa" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-info"></i> Teoria</div>
+              <h2 class="section-title">A cosa serve RIP</h2>
+              <p class="section-subtitle">
+                Se Router1 conosce la rete privata e Router2 conosce la rete pubblica del server, RIP può far sapere a entrambi come raggiungere l'altra rete. Nelle parti pubbliche della topologia non serve NAT tra router pubblici: serve routing.
+              </p>
+              <div class="note">
+                RIP usa il numero di salti come metrica. In Packet Tracer, per esercizi semplici, è perfetto per vedere subito le reti propagate.
+              </div>
+            </section>
+
+            <section id="comandi" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-terminal"></i> CLI</div>
+              <h2 class="section-title">Configurare RIP v2</h2>
+              <p class="section-subtitle">
+                Il comando <span class="font-mono">network X</span> indica le reti direttamente collegate che il router deve pubblicare e sulle quali deve parlare RIP.
+              </p>
+              <div class="glass-card mb-4">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="code-label"><i class="fa-solid fa-code"></i> Router1: NAT e rete pubblica</span>
+                  <button class="copy-btn" data-copy="#rip1"><i class="fa-regular fa-copy me-1"></i>Copia</button>
+                </div>
+                <pre class="mb-0"><code id="rip1">enable
+configure terminal
+router rip
+ version 2
+ network 192.168.0.0
+ network 172.16.0.0
+ network 38.0.0.0
+exit
+
+exit
+write memory</code></pre>
+              </div>
+              <div class="glass-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="code-label"><i class="fa-solid fa-code"></i> Router2: reti pubbliche</span>
+                  <button class="copy-btn" data-copy="#rip2"><i class="fa-regular fa-copy me-1"></i>Copia</button>
+                </div>
+                <pre class="mb-0"><code id="rip2">enable
+configure terminal
+router rip
+ version 2
+ network 38.0.0.0
+ network 20.0.0.0
+ network 50.0.0.0
+exit
+
+exit
+write memory</code></pre>
+              </div>
+              <div class="command-list mt-4">
+                <div class="command-item">
+                  <code>router rip</code>
+                  <p>Entra nella configurazione del protocollo RIP sul router.</p>
+                </div>
+                <div class="command-item">
+                  <code>version 2</code>
+                  <p>Attiva RIP versione 2, usato per scambiare rotte tra router in questo laboratorio.</p>
+                </div>
+                <div class="command-item">
+                  <code>network 38.0.0.0</code>
+                  <p>Dice al router di includere in RIP le interfacce che appartengono a quella rete e di pubblicare quella rete agli altri router.</p>
+                </div>
+                <div class="command-item">
+                  <code>write memory</code>
+                  <p>Dopo <span class="font-mono">exit</span>, <span class="font-mono">exit</span>, salva la configurazione.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="verifica" class="mb-5">
+              <h2 class="section-title">Verifica routing</h2>
+              <div class="row g-4">
+                <div class="col-md-6"><div class="mini-card"><h3>Tabella rotte</h3><pre><code>show ip route</code></pre><p>Le rotte RIP compaiono con la lettera R.</p></div></div>
+                <div class="col-md-6"><div class="mini-card"><h3>Prova ping</h3><pre><code>ping 20.100.50.10</code></pre><p>Se il ping fallisce, controlla gateway, <span class="font-mono">no shutdown</span> sulle porte dei router e reti RIP.</p></div></div>
+              </div>
+            </section>
+
+            <section id="quiz" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-question"></i> Quiz</div>
+              <h2 class="section-title">Controllo veloce</h2>
+              <div class="mini-card mb-3" data-quiz>
+                <h3>Perché si usa <span class="font-mono">version 2</span>?</h3>
+                <button class="quiz-option" data-correct="false">Per attivare il NAT.</button>
+                <button class="quiz-option" data-correct="true">Per usare RIP v2, più adatto alle subnet moderne rispetto a RIP v1.</button>
+                <button class="quiz-option" data-correct="false">Per spegnere le interfacce.</button>
+              </div>
+              <div class="mini-card" data-quiz>
+                <h3>Che cosa fa <span class="font-mono">network 38.0.0.0</span>?</h3>
+                <button class="quiz-option" data-correct="true">Dice al router di includere quella rete nel processo RIP.</button>
+                <button class="quiz-option" data-correct="false">Assegna l'IP 38.0.0.0 a una porta.</button>
+                <button class="quiz-option" data-correct="false">Crea una VLAN.</button>
+              </div>
+            </section>
+
+            <section id="errori" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-triangle-exclamation"></i> Errori comuni</div>
+              <h2 class="section-title">Cose che impediscono a RIP di funzionare</h2>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Dimenticare una network</h3>
+                    <p>Se un router non pubblica una rete collegata, gli altri router non la imparano. Controlla che ogni rete importante compaia con un comando <span class="font-mono">network</span>.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Usare NAT dove serve routing</h3>
+                    <p>Tra reti pubbliche non serve NAT: serve una rotta. Nella topologia, tra router pubblici usi RIP per sapere dove inoltrare i pacchetti.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Porta router spenta</h3>
+                    <p>RIP può essere configurato bene, ma se l'interfaccia del router è in shutdown non vede i vicini e non scambia rotte.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Guardare solo il ping</h3>
+                    <p>Il ping dice che qualcosa non va, ma <span class="font-mono">show ip route</span> ti dice se il router ha davvero imparato la strada.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="esercizi">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-dumbbell"></i> Esercizi</div>
+              <h2 class="section-title">Esercizietti con soluzione</h2>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Fai conoscere a un router le reti 38.0.0.0 e 20.0.0.0 con RIP.</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body"><pre><code>router rip
+ version 2
+ network 38.0.0.0
+ network 20.0.0.0</code></pre></div>
+              </div>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Come controlli se una rotta è stata imparata con RIP?</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body"><pre><code>show ip route</code></pre><p>Cerca le righe che iniziano con <span class="font-mono">R</span>.</p></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container d-flex flex-wrap justify-content-between align-items-center gap-3"><div>RIP v2</div><a href="../index.html#argomenti" class="btn btn-soft"><i class="fa-solid fa-arrow-left me-2"></i>Argomenti</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VLAN e trunk - Cisco Packet Tracer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../assets/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html">
+        <span class="icon-chip m-0 brand-chip"><i class="fa-solid fa-network-wired"></i></span>
+        Ripetizioni Cisco
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Apri menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#comandi">Comandi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+          <li class="nav-item"><a class="nav-link" href="#errori">Errori comuni</a></li>
+          <li class="nav-item"><a class="nav-link" href="#esercizi">Esercizi</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#argomenti">Argomenti</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="badge-pill mb-4"><i class="fa-solid fa-diagram-project"></i> Switch CLI</div>
+            <h1>VLAN e trunk.</h1>
+            <p class="mt-4">
+              Le VLAN dividono uno switch in reti logiche separate. Due PC collegati allo stesso switch possono stare in reti diverse, per esempio VLAN 100 e VLAN 200, e non comunicano direttamente se non passa un router o uno switch layer 3.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-main" href="#comandi"><i class="fa-solid fa-terminal me-2"></i>Vai ai comandi</a>
+              <a class="btn btn-soft" href="../index.html"><i class="fa-solid fa-house me-2"></i>Home</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass-card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="code-label"><i class="fa-solid fa-code"></i> Esempio rapido</span>
+                <button class="copy-btn" data-copy="#heroCode"><i class="fa-regular fa-copy me-1"></i>Copia</button>
+              </div>
+              <pre class="mb-0"><code id="heroCode">enable
+configure terminal
+vlan 100
+ name VLAN100
+interface range f0/1-11
+ switchport mode access
+ switchport access vlan 100</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <aside class="floating-toc glass-card">
+              <div class="small-title mb-2">Percorso</div>
+              <a class="toc-link" href="#cosa"><i class="fa-solid fa-circle-info"></i> Cosa serve</a>
+              <a class="toc-link" href="#comandi"><i class="fa-solid fa-terminal"></i> Comandi</a>
+              <a class="toc-link" href="#trunk"><i class="fa-solid fa-link"></i> Trunk</a>
+              <a class="toc-link" href="#verifica"><i class="fa-solid fa-check"></i> Verifica</a>
+              <a class="toc-link" href="#quiz"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+              <a class="toc-link" href="#errori"><i class="fa-solid fa-triangle-exclamation"></i> Errori comuni</a>
+              <a class="toc-link" href="#esercizi"><i class="fa-solid fa-dumbbell"></i> Esercizi</a>
+            </aside>
+          </div>
+          <div class="col-lg-9">
+            <section id="cosa" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-info"></i> Teoria</div>
+              <h2 class="section-title">A cosa servono le VLAN</h2>
+              <p class="section-subtitle">
+                Una VLAN crea un gruppo separato di porte. I dispositivi nella stessa VLAN comunicano come se fossero nella stessa rete locale. I dispositivi in VLAN diverse devono passare da un router, perché sono reti separate.
+              </p>
+              <div class="row g-4 mt-1">
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Porta access</h3>
+                    <p>Si usa per PC, server o stampanti. La porta appartiene a una sola VLAN.</p>
+                    <pre><code>interface f0/1
+ switchport mode access
+ switchport access vlan 100</code></pre>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Porta trunk</h3>
+                    <p>Si usa tra switch e router o tra switch e switch. Può trasportare più VLAN sullo stesso cavo.</p>
+                    <pre><code>interface g0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 100,200</code></pre>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="comandi" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-terminal"></i> CLI</div>
+              <h2 class="section-title">Configurazione completa sullo switch</h2>
+              <div class="note mb-4">
+                Gli IP dei PC o dei server si inseriscono da <span class="font-mono">Desktop &gt; IP Configuration</span>. Qui invece configuriamo lo switch tramite CLI.
+              </div>
+              <div class="glass-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="code-label"><i class="fa-solid fa-code"></i> VLAN 100 e VLAN 200</span>
+                  <button class="copy-btn" data-copy="#vlanCode"><i class="fa-regular fa-copy me-1"></i>Copia</button>
+                </div>
+                <pre class="mb-0"><code id="vlanCode">enable
+configure terminal
+
+vlan 100
+ name VLAN100
+exit
+
+vlan 200
+ name VLAN200
+exit
+
+interface range f0/1-11
+ switchport mode access
+ switchport access vlan 100
+exit
+
+interface range f0/12-24
+ switchport mode access
+ switchport access vlan 200
+exit
+
+exit
+write memory</code></pre>
+              </div>
+              <div class="command-list mt-4">
+                <div class="command-item">
+                  <code>vlan 100</code>
+                  <p>Crea la VLAN con ID 100 nello switch. Da quel momento puoi assegnare porte a quella VLAN.</p>
+                </div>
+                <div class="command-item">
+                  <code>name VLAN100</code>
+                  <p>Assegna un nome leggibile alla VLAN. Non cambia il funzionamento, ma rende più chiara la configurazione.</p>
+                </div>
+                <div class="command-item">
+                  <code>interface range f0/1-11</code>
+                  <p>Entra in configurazione su più porte insieme, dalla FastEthernet 0/1 alla 0/11.</p>
+                </div>
+                <div class="command-item">
+                  <code>switchport mode access</code>
+                  <p>Dice allo switch che quelle porte sono per dispositivi finali, quindi appartengono a una sola VLAN.</p>
+                </div>
+                <div class="command-item">
+                  <code>switchport access vlan 100</code>
+                  <p>Collega quelle porte alla VLAN 100. Un PC collegato li finisce nella rete logica VLAN 100.</p>
+                </div>
+                <div class="command-item">
+                  <code>write memory</code>
+                  <p>Salva la configurazione. Prima fai <span class="font-mono">exit</span> due volte per tornare in modalità enable, poi salvi.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="trunk" class="mb-5">
+              <h2 class="section-title">Trunk verso router o altro switch</h2>
+              <p class="section-subtitle">
+                Se il cavo porta più VLAN, la porta deve essere trunk. Con <span class="font-mono">switchport trunk allowed vlan</span> decidi quali VLAN possono attraversare quel collegamento.
+              </p>
+              <pre><code>interface g0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 100,200</code></pre>
+              <div class="command-list mt-4">
+                <div class="command-item">
+                  <code>switchport mode trunk</code>
+                  <p>Trasforma il collegamento in trunk: sullo stesso cavo possono passare più VLAN.</p>
+                </div>
+                <div class="command-item">
+                  <code>switchport trunk allowed vlan 100,200</code>
+                  <p>Permette sul trunk solo VLAN 100 e VLAN 200. Se una VLAN non è in questa lista, non attraversa il collegamento.</p>
+                </div>
+              </div>
+              <div class="note mt-3">
+                Sugli switch del laboratorio non serveva usare <span class="font-mono">no shutdown</span>: le porte erano già attive. Il comando <span class="font-mono">no shutdown</span> lo hai usato sulle porte dei router, che spesso partono spente.
+              </div>
+            </section>
+
+            <section id="verifica" class="mb-5">
+              <h2 class="section-title">Comandi di verifica</h2>
+              <div class="row g-4">
+                <div class="col-md-6"><div class="mini-card"><h3>Lista VLAN</h3><pre><code>show vlan brief</code></pre></div></div>
+                <div class="col-md-6"><div class="mini-card"><h3>Stato trunk</h3><pre><code>show interfaces trunk</code></pre></div></div>
+              </div>
+            </section>
+
+            <section id="quiz" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-question"></i> Quiz</div>
+              <h2 class="section-title">Controllo veloce</h2>
+              <div class="mini-card mb-3" data-quiz>
+                <h3>Che cosa fa <span class="font-mono">switchport mode access</span>?</h3>
+                <button class="quiz-option" data-correct="false">Permette alla porta di trasportare tutte le VLAN.</button>
+                <button class="quiz-option" data-correct="true">Imposta la porta per un dispositivo finale in una sola VLAN.</button>
+                <button class="quiz-option" data-correct="false">Crea automaticamente una subinterfaccia sul router.</button>
+              </div>
+              <div class="mini-card" data-quiz>
+                <h3>Quando serve un trunk?</h3>
+                <button class="quiz-option" data-correct="true">Quando sullo stesso collegamento devono passare più VLAN.</button>
+                <button class="quiz-option" data-correct="false">Quando un PC deve ricevere un IP statico.</button>
+                <button class="quiz-option" data-correct="false">Quando voglio disattivare una porta.</button>
+              </div>
+            </section>
+
+            <section id="errori" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-triangle-exclamation"></i> Errori comuni</div>
+              <h2 class="section-title">Cose che fanno saltare le VLAN</h2>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Usare range sbagliati</h3>
+                    <p>Se metti <span class="font-mono">f0/1-10</span> e il PC è su <span class="font-mono">f0/11</span>, quel PC resta nella VLAN vecchia. Nel tuo esercizio il primo gruppo era <span class="font-mono">f0/1-11</span> e il secondo <span class="font-mono">f0/12-24</span>.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Dimenticare il trunk</h3>
+                    <p>Se il collegamento verso router o altro switch resta access, passa una sola VLAN. Le VLAN 100 e 200 non arrivano entrambe dall'altra parte.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Trunk con VLAN non consentite</h3>
+                    <p>Se scrivi solo <span class="font-mono">switchport trunk allowed vlan 100</span>, la VLAN 200 viene bloccata sul trunk anche se esiste nello switch.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Cercare il problema nello switch spento</h3>
+                    <p>In questo laboratorio non era quello il punto: sugli switch le porte erano già accese. Il controllo <span class="font-mono">no shutdown</span> serve soprattutto sulle interfacce dei router.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="esercizi">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-dumbbell"></i> Esercizi</div>
+              <h2 class="section-title">Esercizietti con soluzione</h2>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Metti PC0 in VLAN 100 sulla porta f0/1.</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body">
+                  <pre><code>enable
+configure terminal
+vlan 100
+ name VLAN100
+interface f0/1
+ switchport mode access
+ switchport access vlan 100</code></pre>
+                </div>
+              </div>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Fai passare VLAN 100 e 200 dal collegamento g0/1 verso il router.</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body">
+                  <pre><code>interface g0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 100,200</code></pre>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>VLAN e trunk</div>
+      <a href="../index.html#argomenti" class="btn btn-soft"><i class="fa-solid fa-arrow-left me-2"></i>Argomenti</a>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/lesson.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DHCP server - Cisco Packet Tracer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../assets/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html"><span class="icon-chip m-0 brand-chip"><i class="fa-solid fa-network-wired"></i></span>Ripetizioni Cisco</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Apri menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#server">Server</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pc">PC</a></li>
+          <li class="nav-item"><a class="nav-link" href="#apipa">APIPA</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+          <li class="nav-item"><a class="nav-link" href="#errori">Errori comuni</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#argomenti">Argomenti</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="badge-pill mb-4"><i class="fa-solid fa-list-check"></i> Server Services</div>
+            <h1>DHCP server.</h1>
+            <p class="mt-4">
+              In questo laboratorio il DHCP non è stato configurato da CLI sul router. È stato configurato sul Server di Packet Tracer, nella scheda <span class="font-mono">Services &gt; DHCP</span>.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-main" href="#server"><i class="fa-solid fa-server me-2"></i>Configurazione server</a>
+              <a class="btn btn-soft" href="../index.html"><i class="fa-solid fa-house me-2"></i>Home</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass-card">
+              <div class="code-label mb-3"><i class="fa-solid fa-list"></i> Campi usati</div>
+              <pre class="mb-0"><code>Default Gateway: 10.0.0.1
+DNS Server:      0.0.0.0
+Start IP:        10.0.1.50
+Subnet Mask:     255.255.0.0
+Max Users:       200</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <aside class="floating-toc glass-card">
+              <div class="small-title mb-2">Percorso</div>
+              <a class="toc-link" href="#cosa"><i class="fa-solid fa-circle-info"></i> Cosa serve</a>
+              <a class="toc-link" href="#server"><i class="fa-solid fa-server"></i> Server</a>
+              <a class="toc-link" href="#pc"><i class="fa-solid fa-laptop"></i> PC</a>
+              <a class="toc-link" href="#apipa"><i class="fa-solid fa-triangle-exclamation"></i> APIPA</a>
+              <a class="toc-link" href="#quiz"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+              <a class="toc-link" href="#errori"><i class="fa-solid fa-bug"></i> Errori comuni</a>
+              <a class="toc-link" href="#esercizi"><i class="fa-solid fa-dumbbell"></i> Esercizi</a>
+            </aside>
+          </div>
+          <div class="col-lg-9">
+            <section id="cosa" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-info"></i> Teoria</div>
+              <h2 class="section-title">A cosa serve DHCP</h2>
+              <p class="section-subtitle">
+                Il DHCP assegna automaticamente ai PC indirizzo IP, subnet mask e gateway. Il server deve avere un IP statico, perché deve essere sempre raggiungibile dai client.
+              </p>
+              <div class="note">
+                In questo laboratorio non usiamo DNS: nel campo DNS Server puoi lasciare <span class="font-mono">0.0.0.0</span>.
+              </div>
+            </section>
+
+            <section id="server" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-server"></i> Server</div>
+              <h2 class="section-title">Configurazione sul Server</h2>
+              <div class="topology-frame mb-4">
+                <img src="../assets/dhcp-server-services.png" alt="Configurazione DHCP del server in Packet Tracer">
+              </div>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>IP statico del server</h3>
+                    <p>Prima vai su <span class="font-mono">Desktop &gt; IP Configuration</span> del server e assegna un IP fisso, per esempio <span class="font-mono">10.0.0.10/16</span> con gateway <span class="font-mono">10.0.0.1</span>.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Servizio DHCP</h3>
+                    <p>Poi vai su <span class="font-mono">Services &gt; DHCP</span>, metti <span class="font-mono">Service: On</span>, compila i campi e premi <span class="font-mono">Save</span>.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="command-list mt-4">
+                <div class="command-item">
+                  <code>Default Gateway: 10.0.0.1</code>
+                  <p>È l'indirizzo del router nella rete dei PC. I client useranno questo IP per uscire verso altre reti.</p>
+                </div>
+                <div class="command-item">
+                  <code>Start IP Address: 10.0.1.50</code>
+                  <p>È il primo indirizzo che il server può assegnare ai PC. In questo modo lasci liberi gli IP bassi per router e server statici.</p>
+                </div>
+                <div class="command-item">
+                  <code>Subnet Mask: 255.255.0.0</code>
+                  <p>Indica che gli indirizzi assegnati appartengono alla rete <span class="font-mono">10.0.0.0/16</span>.</p>
+                </div>
+                <div class="command-item">
+                  <code>Maximum Number of Users: 200</code>
+                  <p>Numero massimo di indirizzi che il server può distribuire partendo dallo Start IP.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="pc" class="mb-5">
+              <h2 class="section-title">Configurazione sui PC</h2>
+              <p class="section-subtitle">
+                Su ogni PC vai in <span class="font-mono">Desktop &gt; IP Configuration</span> e scegli <span class="font-mono">DHCP</span>. Il PC manda una richiesta al server e riceve IP, mask e gateway.
+              </p>
+              <div class="note">
+                Se il PC è in un'altra VLAN o in un'altra rete, serve che il percorso verso il server DHCP sia corretto. In un laboratorio semplice, server e PC stanno nella stessa rete.
+              </div>
+            </section>
+
+            <section id="apipa" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-triangle-exclamation"></i> APIPA</div>
+              <h2 class="section-title">Perche il PC riceve un indirizzo APIPA</h2>
+              <p class="section-subtitle">
+                APIPA è un indirizzo automatico del tipo <span class="font-mono">169.254.x.x</span>. Il PC lo prende quando è impostato su DHCP ma non riesce a ricevere risposta da nessun server DHCP.
+              </p>
+              <div class="row g-4">
+                <div class="col-md-6"><div class="mini-card"><h3>Server DHCP spento</h3><p>In <span class="font-mono">Services &gt; DHCP</span> il servizio deve essere su <span class="font-mono">On</span>.</p></div></div>
+                <div class="col-md-6"><div class="mini-card"><h3>PC nella VLAN sbagliata</h3><p>Se il PC non è nella rete del server DHCP, la richiesta non arriva.</p></div></div>
+                <div class="col-md-6"><div class="mini-card"><h3>Gateway o collegamenti errati</h3><p>Se il percorso non funziona, il server non può rispondere al PC.</p></div></div>
+                <div class="col-md-6"><div class="mini-card"><h3>Pool non salvato</h3><p>Dopo aver compilato i campi DHCP sul server, devi premere <span class="font-mono">Save</span>.</p></div></div>
+              </div>
+            </section>
+
+            <section id="quiz" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-question"></i> Quiz</div>
+              <h2 class="section-title">Controllo veloce</h2>
+              <div class="mini-card mb-3" data-quiz>
+                <h3>Dove hai configurato il DHCP?</h3>
+                <button class="quiz-option" data-correct="false">Sul router con ip dhcp pool.</button>
+                <button class="quiz-option" data-correct="true">Sul Server, in Services &gt; DHCP.</button>
+                <button class="quiz-option" data-correct="false">Sullo switch, nella VLAN.</button>
+              </div>
+              <div class="mini-card" data-quiz>
+                <h3>Che cosa indica APIPA?</h3>
+                <button class="quiz-option" data-correct="true">Il PC non ha ricevuto risposta dal server DHCP.</button>
+                <button class="quiz-option" data-correct="false">Il NAT è configurato correttamente.</button>
+                <button class="quiz-option" data-correct="false">Il server ha un IP pubblico.</button>
+              </div>
+            </section>
+
+            <section id="errori" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-bug"></i> Errori comuni</div>
+              <h2 class="section-title">Cose che bloccano il DHCP</h2>
+              <div class="row g-4">
+                <div class="col-md-6"><div class="mini-card"><h3>Server senza IP statico</h3><p>Il server DHCP deve avere un indirizzo fisso da <span class="font-mono">Desktop &gt; IP Configuration</span>. Se cambia o non è configurato, i client non hanno un riferimento stabile.</p></div></div>
+                <div class="col-md-6"><div class="mini-card"><h3>PC lasciato statico</h3><p>Se il PC resta in modalità statica, non chiede l'indirizzo al server. Devi selezionare DHCP.</p></div></div>
+                <div class="col-md-6"><div class="mini-card"><h3>Gateway sbagliato nel pool</h3><p>Il Default Gateway deve essere l'IP del router nella rete dei PC, per esempio <span class="font-mono">10.0.0.1</span>.</p></div></div>
+                <div class="col-md-6"><div class="mini-card"><h3>Start IP nella rete sbagliata</h3><p>Se la rete è <span class="font-mono">10.0.0.0/16</span>, lo Start IP deve stare in quella rete, per esempio <span class="font-mono">10.0.1.50</span>.</p></div></div>
+              </div>
+            </section>
+
+            <section id="esercizi">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-dumbbell"></i> Esercizi</div>
+              <h2 class="section-title">Esercizietti con soluzione</h2>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Configura un server DHCP per la rete 10.0.0.0/16.</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body">
+                  <p>Server: <span class="font-mono">Desktop &gt; IP Configuration</span>, IP statico <span class="font-mono">10.0.0.10</span>, mask <span class="font-mono">255.255.0.0</span>, gateway <span class="font-mono">10.0.0.1</span>. Poi <span class="font-mono">Services &gt; DHCP</span>: On, Default Gateway <span class="font-mono">10.0.0.1</span>, DNS <span class="font-mono">0.0.0.0</span>, Start IP <span class="font-mono">10.0.1.50</span>, Mask <span class="font-mono">255.255.0.0</span>, Max Users <span class="font-mono">200</span>, Save.</p>
+                </div>
+              </div>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Il PC prende 169.254.x.x: cosa fai?</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body">
+                  <p>Controlla che il servizio DHCP sia On, che il pool sia salvato, che il PC sia su DHCP, che server e PC siano nella rete corretta e che il server abbia IP statico.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container d-flex flex-wrap justify-content-between align-items-center gap-3"><div>DHCP server</div><a href="../index.html#argomenti" class="btn btn-soft"><i class="fa-solid fa-arrow-left me-2"></i>Argomenti</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/lesson.js"></script>
+</body>
+</html>

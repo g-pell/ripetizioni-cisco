@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NAT con ACL - Cisco Packet Tracer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="../assets/style.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="../index.html"><span class="icon-chip m-0 brand-chip"><i class="fa-solid fa-network-wired"></i></span>Ripetizioni Cisco</a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Apri menu"><i class="fa-solid fa-bars"></i></button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+          <li class="nav-item"><a class="nav-link" href="#comandi">Comandi</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+          <li class="nav-item"><a class="nav-link" href="#errori">Errori comuni</a></li>
+          <li class="nav-item"><a class="nav-link" href="#esercizi">Esercizi</a></li>
+          <li class="nav-item"><a class="nav-link" href="../index.html#argomenti">Argomenti</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-7">
+            <div class="badge-pill mb-4"><i class="fa-solid fa-right-left"></i> Router CLI</div>
+            <h1>NAT con ACL.</h1>
+            <p class="mt-4">
+              Il NAT permette a dispositivi con IP privato di uscire verso reti pubbliche usando l'IP pubblico del router. L'ACL decide quale traffico può essere tradotto.
+            </p>
+            <div class="d-flex flex-wrap gap-2 mt-4">
+              <a class="btn btn-main" href="#comandi"><i class="fa-solid fa-terminal me-2"></i>Vai ai comandi</a>
+              <a class="btn btn-soft" href="../index.html"><i class="fa-solid fa-house me-2"></i>Home</a>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <div class="glass-card">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="code-label"><i class="fa-solid fa-code"></i> Idea base</span>
+                <button class="copy-btn" data-copy="#heroCode"><i class="fa-regular fa-copy me-1"></i>Copia</button>
+              </div>
+              <pre class="mb-0"><code id="heroCode">ip access-list extended NAT_LAN
+ 50 permit ip 192.168.0.0 0.0.0.255 any
+exit
+ip nat inside source list NAT_LAN interface g0/0 overload</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pt-0">
+      <div class="container">
+        <div class="row g-4">
+          <div class="col-lg-3">
+            <aside class="floating-toc glass-card">
+              <div class="small-title mb-2">Percorso</div>
+              <a class="toc-link" href="#cosa"><i class="fa-solid fa-circle-info"></i> Cosa serve</a>
+              <a class="toc-link" href="#acl"><i class="fa-solid fa-shield-halved"></i> ACL</a>
+              <a class="toc-link" href="#comandi"><i class="fa-solid fa-terminal"></i> NAT</a>
+              <a class="toc-link" href="#quiz"><i class="fa-solid fa-circle-question"></i> Quiz</a>
+              <a class="toc-link" href="#errori"><i class="fa-solid fa-triangle-exclamation"></i> Errori comuni</a>
+              <a class="toc-link" href="#esercizi"><i class="fa-solid fa-dumbbell"></i> Esercizi</a>
+            </aside>
+          </div>
+          <div class="col-lg-9">
+            <section id="cosa" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-info"></i> Teoria</div>
+              <h2 class="section-title">Inside, outside e overload</h2>
+              <p class="section-subtitle">
+                Sul router devi dire quale interfaccia guarda la rete privata e quale guarda la rete pubblica. <span class="font-mono">ip nat inside</span> va verso i PC privati; <span class="font-mono">ip nat outside</span> va verso Internet o verso gli altri router pubblici. Il comando con <span class="font-mono">overload</span> usa l'interfaccia esterna, cioè quella dove hai messo <span class="font-mono">ip nat outside</span>.
+              </p>
+              <div class="row g-4 mt-1">
+                <div class="col-md-4"><div class="mini-card"><h3>Inside</h3><p>Interfaccia verso LAN privata, per esempio 192.168.0.0/24 o 172.16.0.0/16.</p></div></div>
+                <div class="col-md-4"><div class="mini-card"><h3>Outside</h3><p>Interfaccia verso rete pubblica, per esempio 38.80.10.0/8.</p></div></div>
+                <div class="col-md-4"><div class="mini-card"><h3>Overload</h3><p>Più dispositivi privati condividono l'IP pubblico dell'interfaccia esterna.</p></div></div>
+              </div>
+            </section>
+
+            <section id="acl" class="mb-5">
+              <h2 class="section-title">ACL extended: permit, deny e priorità</h2>
+              <p class="section-subtitle">
+                Una ACL è una lista ordinata di regole. Il router legge dall'alto verso il basso e si ferma alla prima regola che combacia. Per questo la priorità conta: una regola con numero <span class="font-mono">50</span> viene controllata prima di una con numero <span class="font-mono">100</span>.
+              </p>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Permit</h3>
+                    <p>In una ACL usata dal NAT, <span class="font-mono">permit</span> significa: questo traffico può essere selezionato per la traduzione NAT.</p>
+                    <pre><code>50 permit ip any any</code></pre>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Deny</h3>
+                    <p><span class="font-mono">deny</span> significa: questo traffico non deve combaciare con la regola NAT, quindi non viene tradotto da questa ACL. Alla fine esiste sempre un deny implicito.</p>
+                    <pre><code>40 deny ip 172.16.0.0 0.0.255.255 any</code></pre>
+                  </div>
+                </div>
+              </div>
+              <div class="mini-card mt-4">
+                <h3>Che cos'è la wildcard</h3>
+                <p>La wildcard è una maschera usata nelle ACL. Dice quali bit dell'indirizzo devono essere controllati e quali possono cambiare. È l'opposto della subnet mask: dove la wildcard ha <span class="font-mono">0</span> il valore deve combaciare, dove ha <span class="font-mono">255</span> può cambiare.</p>
+                <pre><code>192.168.0.0 0.0.0.255</code></pre>
+                <p>Questo significa: controlla i primi tre ottetti <span class="font-mono">192.168.0</span>, mentre l'ultimo ottetto può andare da 0 a 255. Quindi corrisponde alla rete <span class="font-mono">192.168.0.0/24</span>.</p>
+              </div>
+              <div class="mini-card mt-4">
+                <h3>Da quale rete a quale destinazione</h3>
+                <p>La forma generale e: <span class="font-mono">permit ip SORGENTE WILDCARD DESTINAZIONE WILDCARD</span>. La parte dopo <span class="font-mono">ip</span> e la rete da cui parte il traffico; la parte finale e dove va il traffico.</p>
+                <pre><code>50 permit ip 192.168.0.0 0.0.0.255 any</code></pre>
+                <p>Qui stai dicendo: permetti solo il traffico che parte dalla rete <span class="font-mono">192.168.0.0/24</span>, per esempio la rete della VLAN 100. Non stai usando il nome VLAN nella ACL: usi la rete IP.</p>
+              </div>
+              <div class="mini-card mt-4">
+                <h3>Regola larga usata in laboratorio</h3>
+                <p><span class="font-mono">permit ip any any</span> vuol dire: qualsiasi sorgente verso qualsiasi destinazione. Va bene per esercizi semplici, ma nella pratica è molto permissiva.</p>
+                <pre><code>ip access-list extended NAT_LAN
+ 50 permit ip any any
+exit</code></pre>
+              </div>
+            </section>
+
+            <section id="comandi" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-terminal"></i> CLI</div>
+              <h2 class="section-title">Configurazione NAT completa</h2>
+              <div class="glass-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span class="code-label"><i class="fa-solid fa-code"></i> Router con LAN privata e uscita pubblica</span>
+                  <button class="copy-btn" data-copy="#natCode"><i class="fa-regular fa-copy me-1"></i>Copia</button>
+                </div>
+                <pre class="mb-0"><code id="natCode">enable
+configure terminal
+
+interface g0/1
+ ip address 192.168.0.1 255.255.255.0
+ ip nat inside
+ no shutdown
+exit
+
+interface g0/0
+ ip address 38.80.10.1 255.0.0.0
+ ip nat outside
+ no shutdown
+exit
+
+ip access-list extended NAT_LAN
+ 50 permit ip any any
+exit
+
+ip nat inside source list NAT_LAN interface g0/0 overload
+
+exit
+write memory</code></pre>
+              </div>
+              <div class="note mt-4">
+                Nel comando <span class="font-mono">ip nat inside source list NAT_LAN interface g0/0 overload</span>, <span class="font-mono">g0/0</span> è la porta con <span class="font-mono">ip nat outside</span>. Non mettere qui la porta inside: l'overload deve usare l'IP pubblico dell'interfaccia esterna.
+              </div>
+              <div class="note mt-3">
+                Se i PC non escono, controlla gateway dei PC, <span class="font-mono">no shutdown</span> sulle porte dei router, RIP o rotte verso le reti esterne, e che inside/outside siano messi sulle interfacce giuste.
+              </div>
+              <div class="command-list mt-4">
+                <div class="command-item">
+                  <code>ip nat inside</code>
+                  <p>Si mette sull'interfaccia del router rivolta verso la rete privata, cioè da dove partono i PC con IP privato.</p>
+                </div>
+                <div class="command-item">
+                  <code>ip nat outside</code>
+                  <p>Si mette sull'interfaccia rivolta verso la rete pubblica o verso gli altri router esterni.</p>
+                </div>
+                <div class="command-item">
+                  <code>50 permit ip any any</code>
+                  <p>Regola ACL con priorità 50: seleziona traffico IP da qualsiasi sorgente a qualsiasi destinazione. Per esercizio va bene, ma è molto larga.</p>
+                </div>
+                <div class="command-item">
+                  <code>ip nat inside source list NAT_LAN interface g0/0 overload</code>
+                  <p>Prende il traffico permesso dalla ACL <span class="font-mono">NAT_LAN</span>, partito dalla rete inside, e lo traduce usando l'IP dell'interfaccia <span class="font-mono">g0/0</span>. Quella interfaccia deve essere la outside. <span class="font-mono">overload</span> permette a più PC privati di condividere lo stesso IP pubblico.</p>
+                </div>
+                <div class="command-item">
+                  <code>write memory</code>
+                  <p>Salva la configurazione dopo essere tornato in enable con <span class="font-mono">exit</span>, <span class="font-mono">exit</span>.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="quiz" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-circle-question"></i> Quiz</div>
+              <h2 class="section-title">Controllo veloce</h2>
+              <div class="mini-card mb-3" data-quiz>
+                <h3>Dove metti <span class="font-mono">ip nat inside</span>?</h3>
+                <button class="quiz-option" data-correct="true">Sull'interfaccia verso la rete privata.</button>
+                <button class="quiz-option" data-correct="false">Sull'interfaccia verso la rete pubblica.</button>
+                <button class="quiz-option" data-correct="false">Su tutte le porte dello switch.</button>
+              </div>
+              <div class="mini-card" data-quiz>
+                <h3>Che cosa significa <span class="font-mono">permit ip any any</span>?</h3>
+                <button class="quiz-option" data-correct="false">Blocca tutto il traffico IP.</button>
+                <button class="quiz-option" data-correct="true">Permette qualsiasi traffico IP da qualsiasi sorgente a qualsiasi destinazione.</button>
+                <button class="quiz-option" data-correct="false">Permette solo traffico HTTP porta 80.</button>
+              </div>
+              <div class="mini-card mt-3" data-quiz>
+                <h3>In una ACL extended, qual è la parte sorgente?</h3>
+                <button class="quiz-option" data-correct="true">La parte subito dopo il protocollo, per esempio 192.168.0.0 0.0.0.255.</button>
+                <button class="quiz-option" data-correct="false">La parte finale dopo la destinazione.</button>
+                <button class="quiz-option" data-correct="false">Sempre l'interfaccia g0/0.</button>
+              </div>
+            </section>
+
+            <section id="errori" class="mb-5">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-triangle-exclamation"></i> Errori comuni</div>
+              <h2 class="section-title">Cose che rompono NAT e ACL</h2>
+              <div class="row g-4">
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Overload sulla porta inside</h3>
+                    <p>Errore: usare nell'overload l'interfaccia verso i PC privati. Il NAT deve tradurre verso l'IP pubblico, quindi nel comando va l'interfaccia con <span class="font-mono">ip nat outside</span>.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Inside e outside invertiti</h3>
+                    <p>Se metti <span class="font-mono">ip nat inside</span> sulla porta pubblica e <span class="font-mono">ip nat outside</span> sulla LAN, il router non traduce nella direzione giusta.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>Deny prima del permit</h3>
+                    <p>Le ACL sono lette in ordine. Se una regola <span class="font-mono">40 deny</span> combacia prima di <span class="font-mono">50 permit</span>, il traffico viene negato e la regola permit non viene mai vista.</p>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="mini-card">
+                    <h3>ACL troppo stretta o rete sbagliata</h3>
+                    <p>Se vuoi tradurre la VLAN 100 ma scrivi la rete della VLAN 200, il traffico della VLAN 100 non combacia. Nella ACL non scrivi "VLAN100": scrivi la sua rete IP.</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="esercizi">
+              <div class="badge-pill mb-3"><i class="fa-solid fa-dumbbell"></i> Esercizi</div>
+              <h2 class="section-title">Esercizietti con soluzione</h2>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Come fai a spedire traffico da IP privati a IP pubblici?</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body">
+                  <p>Usa NAT sul router: marca inside/outside, crea una ACL e applica NAT overload.</p>
+                  <pre><code>interface g0/1
+ ip nat inside
+ no shutdown
+exit
+interface g0/0
+ ip nat outside
+ no shutdown
+exit
+ip access-list extended NAT_LAN
+ 50 permit ip any any
+exit
+ip nat inside source list NAT_LAN interface g0/0 overload</code></pre>
+                  <p><span class="font-mono">g0/0</span> deve essere l'interfaccia con <span class="font-mono">ip nat outside</span>.</p>
+                </div>
+              </div>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Scrivi una regola che blocca tutto il traffico IP.</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body">
+                  <pre><code>ip access-list extended BLOCCA_TUTTO
+ deny ip any any
+exit</code></pre>
+                  <p>Attenzione: se la applichi davvero su un'interfaccia puoi interrompere la comunicazione.</p>
+                </div>
+              </div>
+              <div class="exercise-item">
+                <div class="exercise-head"><strong>Permetti il NAT solo alla rete della VLAN 100, 192.168.0.0/24.</strong><i class="fa-solid fa-chevron-down"></i></div>
+                <div class="exercise-body">
+                  <pre><code>ip access-list extended NAT_LAN
+ 50 permit ip 192.168.0.0 0.0.0.255 any
+exit
+ip nat inside source list NAT_LAN interface g0/0 overload</code></pre>
+                  <p>La sorgente e <span class="font-mono">192.168.0.0 0.0.0.255</span>; la destinazione e <span class="font-mono">any</span>, cioè qualsiasi rete esterna.</p>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container d-flex flex-wrap justify-content-between align-items-center gap-3"><div>NAT con ACL</div><a href="../index.html#argomenti" class="btn btn-soft"><i class="fa-solid fa-arrow-left me-2"></i>Argomenti</a></div></footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../assets/lesson.js"></script>
+</body>
+</html>
